@@ -111,7 +111,7 @@ All hyperparameters live in `config.py`. Every field is also a command-line flag
 
 The regression needs targets, and the competition gives none. Options, to be decided as a team:
 
-1. **Hand ratings** of training texts by us (another team does this). Ask the organisers whether it is allowed. No LLM-made labels: that would put an LLM in the chain.
+1. **Hand ratings** of training texts by us. Ask the organisers whether it is allowed. No LLM-made labels: that would put an LLM in the chain.
 2. **Pseudo-targets from the provided lexicon columns** (`nrc_V_mean`, `nrc_A_mean`, computed on an English translation we do not have), restricted to long speeches where they are reliable (`prepare_data.py labelled --min-words 20`). The encoder then learns, from the original-language text, a contextual version of the lexicon that also works on short texts. If you do this, **never also feed those columns as features**: `train_regression` refuses targets that are also features.
 3. Either way, the final mean and scale are calibrated on the leaderboard, because CCC punishes a wrong mean or scale.
 
